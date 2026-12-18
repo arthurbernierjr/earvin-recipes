@@ -1,0 +1,16 @@
+# Each browser has independent component state. Visitors never write to the server.
+grab {Komponent} from '@codecomeup/kofu/core'
+grab {main,h1,p,button} from '@codecomeup/kofu/view'
+
+blueprint Home inheritsFrom Komponent
+  state: -> {position:0}
+  advance: => @setState {position:(@state.position + 1) % @props.data.length}
+  present: ->
+    main =>
+      p 'Earvin   /   Kofu + Wardell'
+      h1 @props.data[@state.position]
+      p 'Wardell read three dishes from PostgreSQL. Kofu rendered the first one on the server. Pick another without making a second request.'
+      button {type:'button',onclick:@advance}, 'Next dish'
+      p 'PostgreSQL   /   Wardell   /   Kofu'
+
+share {Home}

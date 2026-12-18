@@ -1,0 +1,10 @@
+# The same route describes the first request and the hydrated browser.
+grab {route} from '@codecomeup/kofu/router'
+grab {Home} from './Home'
+load = (input,context) ->
+  return context.menu() if context?.menu
+  response = waitForIt fetch '/api/menu'
+  panic make Error 'The menu could not load' unless response.ok
+  response.json()
+routes = [route '/', Home, {loader: load}]
+share {routes}

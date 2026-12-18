@@ -1,0 +1,5 @@
+# Bind Wardell's read-only menu to the Kofu loader.
+grab {serve} from '@codecomeup/kofu/server'
+grab {routes} from './app/routes'
+pages = (context) -> serve {routes,context}
+share {pages}

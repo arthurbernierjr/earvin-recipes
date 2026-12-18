@@ -1,0 +1,19 @@
+{
+  "name": "earvin-kofu-wardell",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "wardell build",
+    "start": "wardell start"
+  },
+  "dependencies": {
+    "@codecomeup/kofu": "2.0.4",
+    "@codecomeup/wardell": "2.0.4",
+    "pg": "8.23.1",
+    "express": "5.3.0",
+    "mambascript": "2.0.4"
+  }
+}
