@@ -1,0 +1,13 @@
+# Render UTC on every request using only the project's MambaScript runtime.
+grab http from 'node:http'
+grab fs from 'node:fs'
+page = fs.readFileSync 'clock.html','utf8'
+respond = (req,res) ->
+  if req.url isnt '/'
+    res.statusCode = 404
+    return res.end 'Not found'
+  res.setHeader 'Content-Type','text/html; charset=utf-8'
+  res.setHeader 'Cache-Control','no-store'
+  now = make Date()
+  res.end page.replace('CLOCK_VALUE',now.toISOString().slice(11,19))
+http.createServer(respond).listen Number(process.env.PORT), process.env.HOST

@@ -1,0 +1,8 @@
+# Only the destination and recipe belong here. Earvin keeps SSH details on the operator’s computer.
+app =
+  recipe: 'mambascript'
+  origin: 'https://mambascript.mastersinhustle.com'
+  repository: 'arthurbernierjr/earvin-recipes'
+  branch: 'mambascript'
+  exposure: 'https'
+share app
