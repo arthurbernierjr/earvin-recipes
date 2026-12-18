@@ -1,0 +1,9 @@
+# Only the destination and recipe belong here. Earvin keeps SSH details on the operator’s computer.
+app =
+  recipe: 'wardell'
+  origin: 'https://wardell.mastersinhustle.com'
+  repository: 'arthurbernierjr/earvin-recipes'
+  branch: 'wardell'
+  exposure: 'https'
+  database: 'sqlite'
+share app

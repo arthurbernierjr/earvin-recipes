@@ -1,0 +1,31 @@
+# Only a fixed menu can be written at boot. Public routes are read-only.
+grab {application,env,Model} from '@codecomeup/wardell'
+grab {configured} from '@codecomeup/wardell/data'
+
+blueprint Dish inheritsFrom Model
+  @text 'title'
+  @unique ['title']
+
+seed = ->
+  forEvery title in ['Ginger limeade','Jerk chicken','Plantain tacos']
+    waitForIt Dish.findOrCreate {title}
+  return
+
+# Select only public fields. Never include connection or request details.
+menu = ->
+  dishes = waitForIt Dish.where({}).ascending 'title'
+  _.map dishes, (dish) -> dish.title
+
+createApp = (settings = process.env) ->
+  config = env settings
+  database = configured config
+  panic make Error 'Choose persistent storage' unless database
+  app = application port: config.port('PORT',3000), database: database, models: [Dish]
+  app.seed seed,onBoot:yes
+  app.get '/api/menu', -> waitForIt menu()
+  app.get '/', ->
+    recipe: 'Wardell'
+    menu: waitForIt menu()
+  app
+
+share createApp
