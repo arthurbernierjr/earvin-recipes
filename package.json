@@ -1,0 +1,17 @@
+{
+  "name": "earvin-kofu",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "kofu build",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@codecomeup/kofu": "2.0.4",
+    "express": "5.3.0",
+    "mambascript": "2.0.4"
+  }
+}

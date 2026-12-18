@@ -1,0 +1,9 @@
+# Serve the component tree on the private port selected by Earvin.
+grab express from 'express'
+grab {listen,serve} from '@codecomeup/kofu/server'
+grab {routes} from './app/routes'
+app = express()
+app.disable 'x-powered-by'
+context = -> {}
+app.use serve {routes,context}
+listen app, Number(process.env.PORT)

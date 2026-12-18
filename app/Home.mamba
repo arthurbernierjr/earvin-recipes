@@ -1,0 +1,16 @@
+# Each browser has independent component state. Visitors never write to the server.
+grab {Komponent} from '@codecomeup/kofu/core'
+grab {main,h1,p,button} from '@codecomeup/kofu/view'
+
+blueprint Home inheritsFrom Komponent
+  state: -> {position:0}
+  advance: => @setState {position:@state.position + 1}
+  present: ->
+    main =>
+      p 'Earvin   /   Kofu'
+      h1 "Table #{@state.position + 1}"
+      p 'Hand out the next table number. Kofu updates the number in your browser. Refresh to start a new shift at table one.'
+      button {type:'button',onclick:@advance}, 'Next table'
+      p 'Server rendering   /   Hydration   /   Local state'
+
+share {Home}

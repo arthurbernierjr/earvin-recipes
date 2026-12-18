@@ -1,0 +1,5 @@
+# Reuse the server-rendered route data and attach the button handler.
+grab {hydrate} from '@codecomeup/kofu/core'
+grab {routes} from './app/routes'
+grab './app/style.css'
+hydrate {routes}

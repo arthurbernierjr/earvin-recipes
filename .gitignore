@@ -1,0 +1,11 @@
+.env*
+secrets.mamba
+node_modules/
+.earvin/
+.wardell/
+dist/
+*.key
+*.pem
+*.sqlite*
+*.log
+.npmrc

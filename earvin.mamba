@@ -1,0 +1,8 @@
+# Only the destination and recipe belong here. Earvin keeps SSH details on the operator’s computer.
+app =
+  recipe: 'kofu'
+  origin: 'https://kofu.mastersinhustle.com'
+  repository: 'arthurbernierjr/earvin-recipes'
+  branch: 'kofu'
+  exposure: 'https'
+share app
