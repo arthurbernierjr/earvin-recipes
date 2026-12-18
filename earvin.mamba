@@ -1,0 +1,9 @@
+# Only the destination and recipe belong here. Earvin keeps SSH details on the operator’s computer.
+app =
+  recipe: 'static'
+  origin: 'https://static.mastersinhustle.com'
+  repository: 'arthurbernierjr/earvin-recipes'
+  branch: 'static'
+  exposure: 'https'
+  output: 'public'
+share app
