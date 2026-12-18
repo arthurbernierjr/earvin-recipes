@@ -1,0 +1,10 @@
+# Only the destination and recipe belong here. Earvin keeps SSH details on the operator’s computer.
+app =
+  recipe: 'node'
+  origin: 'https://node.mastersinhustle.com'
+  repository: 'arthurbernierjr/earvin-recipes'
+  branch: 'node'
+  exposure: 'https'
+  entry: 'server.cjs'
+  health: '/healthz'
+share app

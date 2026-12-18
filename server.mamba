@@ -1,0 +1,15 @@
+# All public URLs are explicit. This service never maps a request to a file.
+grab http from 'node:http'
+grab fs from 'node:fs'
+page = fs.readFileSync 'index.html','utf8'
+respond = (req,res) ->
+  res.setHeader 'Cache-Control','no-store'
+  if req.url is '/healthz'
+    res.setHeader 'Content-Type','application/json'
+    return res.end JSON.stringify {recipe:'node',ready:yes}
+  if req.url isnt '/'
+    res.statusCode = 404
+    return res.end 'Not found'
+  res.setHeader 'Content-Type','text/html; charset=utf-8'
+  res.end page
+http.createServer(respond).listen Number(process.env.PORT), process.env.HOST
